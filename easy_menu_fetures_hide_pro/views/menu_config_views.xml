@@ -1,0 +1,88 @@
+<odoo>
+    <record id="view_easy_menu_config_list" model="ir.ui.view">
+        <field name="name">easy.menu.config.list</field>
+        <field name="model">easy.menu.config</field>
+        <field name="arch" type="xml">
+            <list string="Menu Access Control">
+                <field name="user_id"/>
+                <field name="hide_sales_quotations"/>
+                <field name="hide_sales_orders"/>
+                <field name="hide_sales_reporting"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_easy_menu_config_form" model="ir.ui.view">
+        <field name="name">easy.menu.config.form</field>
+        <field name="model">easy.menu.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="user_id" string="Select Target User"/>
+                        <h1><field name="user_id" placeholder="User Name..."/></h1>
+                    </div>
+                    <notebook>
+                        <page string="Sales: Orders &amp; Invoicing">
+                            <group string="ORDERS">
+                                <field name="hide_sales_quotations"/>
+                                <field name="hide_sales_orders"/>
+                                <field name="hide_sales_teams"/>
+                                <field name="hide_sales_customers"/>
+                            </group>
+                            <group string="TO INVOICE">
+                                <field name="hide_sales_to_invoice"/>
+                                <field name="hide_sales_upsell"/>
+                            </group>
+                        </page>
+
+                        <page string="Sales: Products &amp; Reporting">
+                            <group string="PRODUCTS">
+                                <field name="hide_sales_products_main"/>
+                                <field name="hide_sales_pricelists"/>
+                                <field name="hide_sales_loyalty"/>
+                                <field name="hide_sales_gift_cards"/>
+                            </group>
+                            <group string="REPORTING">
+                                <field name="hide_sales_reporting"/>
+                            </group>
+                        </page>
+
+                        <page string="Sales: Configurations">
+                            <group string="SETTINGS &amp; MASTERS">
+                                <field name="hide_sales_config_settings"/>
+                                <field name="hide_sales_config_shipping"/>
+                                <field name="hide_sales_config_payments"/>
+                            </group>
+                        </page>
+
+                        <page string="Other Modules">
+                            <group string="GLOBAL CONFIGURATIONS">
+                                <field name="hide_purchase_config"/>
+                                <field name="hide_inventory_config"/>
+                                <field name="hide_accounting_config"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_easy_menu_config" model="ir.actions.act_window">
+        <field name="name">Menu Access Control</field>
+        <field name="res_model">easy.menu.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_easy_toggle_root" 
+              name="Menu Manager" 
+              web_icon="base,static/description/settings.png" 
+              sequence="50"/>
+
+    <menuitem id="menu_easy_toggle_sub" 
+              name="User Menu Access" 
+              parent="menu_easy_toggle_root" 
+              action="action_easy_menu_config" 
+              sequence="10"/>
+</odoo>
